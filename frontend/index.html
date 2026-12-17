@@ -1,11 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CodeAlpha Docker Web Server</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Hello from my Docker container!</h1>
-  <p>This page is served by Nginx running inside Docker.</p>
-  <p>Built by Naomi for the CodeAlpha DevOps Internship.</p>
+  <header class="topbar">
+    <span class="brand">🐳 CodeAlpha · DevOps Task 4</span>
+    <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>A web server running inside a Docker container</h1>
+      <p class="lead">Served by Nginx on Alpine Linux, with a built-in health check. Built by Naomi for the CodeAlpha DevOps Internship.</p>
+      <div class="status-row">
+        <span id="status-pill" class="pill pill-wait">Checking…</span>
+        <button id="check-btn" class="btn">Check server health</button>
+      </div>
+      <p id="status-detail" class="muted"></p>
+    </section>
+
+    <section>
+      <h2>How a request travels</h2>
+      <p class="muted">Click each step to see what it does.</p>
+      <div class="steps" id="steps">
+        <button class="step active" data-step="code">1. Code</button>
+        <button class="step" data-step="dockerfile">2. Dockerfile</button>
+        <button class="step" data-step="image">3. Image</button>
+        <button class="step" data-step="container">4. Container</button>
+        <button class="step" data-step="nginx">5. Nginx</button>
+      </div>
+      <div id="step-info" class="info-box"></div>
+    </section>
+
+    <section>
+      <h2>What's inside</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>🌐 Nginx</h3>
+          <p>A fast web server that listens on port 80 and serves this page.</p>
+        </div>
+        <div class="card">
+          <h3>🏔️ Alpine Linux</h3>
+          <p>A tiny base image, which keeps the download small and the attack surface low.</p>
+        </div>
+        <div class="card">
+          <h3>❤️ Health check</h3>
+          <p>Docker visits <code>/health</code> every 30 seconds and marks the container healthy or unhealthy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Run it yourself</h2>
+      <div class="code-block">
+        <code id="cmd1">docker build -t codealpha-webserver .</code>
+        <button class="copy" data-target="cmd1">Copy</button>
+      </div>
+      <div class="code-block">
+        <code id="cmd2">docker run -d -p 8080:80 --name webserver codealpha-webserver</code>
+        <button class="copy" data-target="cmd2">Copy</button>
+      </div>
+      <div class="code-block">
+        <code id="cmd3">docker ps</code>
+        <button class="copy" data-target="cmd3">Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built with Docker and Nginx · CodeAlpha DevOps Internship</footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
